@@ -138,6 +138,10 @@ struct Request {
   ~Request() = default;
 
   Response Execute();
+  // Same as Execute(), additionally trusting the CA certificates in the PEM
+  // file extra_ca_file next to ssl_cert_file and the system roots. An empty
+  // path changes nothing.
+  Response Execute(const std::string& extra_ca_file);
 
   explicit operator bool() const {
     if (method < Method::kGet || method > Method::kDelete) return false;
@@ -145,7 +149,7 @@ struct Request {
   }
 
  private:
-  Response execute();
+  Response execute(const std::string& extra_ca_file);
 };  // struct Request
 
 struct Response {
